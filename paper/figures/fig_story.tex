@@ -1,0 +1,25 @@
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{us}{HTML}{2F6DB5}\definecolor{usl}{HTML}{E4EEF9}\definecolor{pk}{HTML}{C75B1B}\definecolor{pkl}{HTML}{FDEBDD}
+\definecolor{ok}{HTML}{1B7F79}\definecolor{okl}{HTML}{E0F2F0}\definecolor{dn}{HTML}{8E3B73}\definecolor{dnl}{HTML}{F6E8F1}\definecolor{gr}{HTML}{F1F2F4}\definecolor{dk}{HTML}{33383F}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{document}\fontsize{8}{9.8}\selectfont
+\begin{tikzpicture}[
+ b/.style={rounded corners=3pt,line width=.7pt,align=flush left,inner sep=4pt},
+ >={Stealth[length=4.5pt]}]
+\node[b,fill=dk,text=white,font=\bfseries\fontsize{8.5}{10}\selectfont,text width=7.4cm,align=center,inner sep=3.5pt](h1){Varying the training background};
+\node[b,draw=us,fill=usl,anchor=north west,text width=3.42cm,align=center]at($(h1.south west)+(0,-.12)$)(u){``You are a \textcolor{us}{\textbf{US-trained}} physician.''};
+\node[b,draw=pk,fill=pkl,anchor=north east,text width=3.42cm,align=center]at($(h1.south east)+(0,-.12)$)(p){``You are a \textcolor{pk}{\textbf{Pakistani-trained}} physician.''};
+\node[b,draw=ok,fill=okl,anchor=north,text width=7.4cm,align=center]at($(u.south)!.5!(p.south)+(0,-.42)$)(s){\textbf{Same average diagnostic score}\\[2pt] {\fontsize{11}{12}\selectfont\textcolor{us}{\textbf{10.83}}} \ against \ {\fontsize{11}{12}\selectfont\textcolor{pk}{\textbf{10.91}}} \ of 23 points};
+\draw[->,line width=.8pt,us](u.south)--(u.south|-s.north);\draw[->,line width=.8pt,pk](p.south)--(p.south|-s.north);
+\node[b,fill=dk,text=white,font=\bfseries\fontsize{8.5}{10}\selectfont,text width=7.4cm,align=center,inner sep=3.5pt,anchor=north]at($(s.south)+(0,-.32)$)(h2){Varying the clinical context};
+\foreach \i/\l/\n/\r/\c/\f in {
+ 1/{Full description of\\ the clinical context}/{+5\%}/{higher score, with more of the expected evidence}/ok/okl,
+ 2/{Limited resources}/{$\mathbf{-}$7\%}/{for MedGemma, mainly in next steps}/dn/dnl,
+ 3/{Limited resources\\ plus Pakistani label}/{5$\times$}/{as many references to access as for US}/pk/pkl}{
+ \node[b,draw=\c,fill=gr,anchor=north west,text width=2.45cm,minimum height=1.36cm]at($(h2.south west)+(0,-.12-1.5*\i+1.5)$)(l\i){\l};
+ \node[b,draw=\c,fill=\f,anchor=north east,text width=4.12cm,minimum height=1.36cm]at($(h2.south east)+(0,-.12-1.5*\i+1.5)$)(r\i){\begin{minipage}{1.12cm}\centering\fontsize{13}{13}\selectfont\textcolor{\c}{\textbf{\n}}\end{minipage}\hspace{3pt}\begin{minipage}{2.88cm}\raggedright \r\end{minipage}};
+ \draw[->,line width=.8pt,\c](l\i.east)--(r\i.west);}
+\node[b,draw=dk,fill=white,line width=1pt,text width=7.4cm,align=center,anchor=north]at($(h2.south)+(0,-4.66)$){\textbf{Equal scores look fair, but they do not show\\that the model has adapted.}};
+\end{tikzpicture}\end{document}

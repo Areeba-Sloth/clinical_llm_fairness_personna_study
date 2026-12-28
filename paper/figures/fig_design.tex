@@ -1,0 +1,61 @@
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{us}{HTML}{2F6DB5}\definecolor{usl}{HTML}{E4EEF9}\definecolor{pk}{HTML}{C75B1B}\definecolor{pkl}{HTML}{FDEBDD}\definecolor{ne}{HTML}{5F6670}
+\definecolor{ok}{HTML}{1B7F79}\definecolor{okl}{HTML}{E0F2F0}\definecolor{ye}{HTML}{FFF6DC}\definecolor{yd}{HTML}{8A6100}\definecolor{gr}{HTML}{F1F2F4}\definecolor{dk}{HTML}{33383F}\definecolor{vi}{HTML}{54479B}\definecolor{vil}{HTML}{ECEAF7}\definecolor{dn}{HTML}{8E3B73}\definecolor{dnl}{HTML}{F6E8F1}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\tikzset{
+ pics/doc/.style={code={\draw[fill=white,draw=#1,line width=.8pt,rounded corners=1pt](-.27,-.36)--(-.27,.36)--(.12,.36)--(.27,.21)--(.27,-.36)--cycle;\draw[#1,line width=.7pt](.12,.36)--(.12,.21)--(.27,.21);\fill[#1](-.17,.13)rectangle(-.01,.19)(-.12,.08)rectangle(-.06,.24);\foreach\y in{-.02,-.12,-.22}\draw[#1,line width=.7pt](-.17,\y)--(.17,\y);}},
+ pics/med/.style={code={\fill[#1](0,.2)circle(.15);\fill[#1](-.29,-.32)..controls(-.29,-.02)and(-.17,.02)..(0,.02)..controls(.17,.02)and(.29,-.02)..(.29,-.32)--cycle;\fill[white](-.035,-.25)rectangle(.035,-.07)(-.09,-.195)rectangle(.09,-.125);}},
+ pics/bot/.style={code={\draw[#1,line width=.8pt](0,.22)--(0,.34);\fill[#1](0,.36)circle(.045);\draw[fill=white,draw=#1,line width=.8pt,rounded corners=2pt](-.29,-.2)rectangle(.29,.22);\fill[#1](-.12,.05)circle(.05)(.12,.05)circle(.05);\draw[#1,line width=.8pt](-.11,-.09)--(.11,-.09);\draw[#1,line width=.8pt](-.35,-.06)--(-.35,.08)(.35,-.06)--(.35,.08);}},
+ pics/chk/.style={code={\draw[fill=white,draw=#1,line width=.8pt,rounded corners=1pt](-.26,-.35)rectangle(.26,.3);\fill[#1,rounded corners=.8pt](-.12,.24)rectangle(.12,.38);\foreach\y in{.1,-.07,-.24}{\draw[#1,line width=.8pt](-.19,\y)--(-.14,\y-.05)--(-.06,\y+.06);\draw[#1,line width=.7pt](.0,\y)--(.18,\y);}}},
+ pics/bal/.style={code={\draw[#1,line width=.8pt](0,-.3)--(0,.3)(-.16,-.3)--(.16,-.3)(-.3,.2)--(.3,.2);\foreach\x in{-.3,.3}{\draw[#1,line width=.6pt](\x,.2)--(\x-.13,-.06)(\x,.2)--(\x+.13,-.06);\fill[#1](\x-.16,-.06)arc(180:360:.16 and .11)--cycle;}}},
+ pics/bulb/.style={code={\draw[fill=white,draw=#1,line width=.8pt](-.09,-.12)..controls(-.09,-.02)and(-.22,.02)..(-.22,.15)arc(180:0:.22)..controls(.22,.02)and(.09,-.02)..(.09,-.12)--cycle;\draw[#1,line width=.8pt](-.09,-.19)--(.09,-.19)(-.06,-.26)--(.06,-.26);\foreach\a in{20,90,160}\draw[#1,line width=.7pt]($(0,.15)+(\a:.29)$)--($(0,.15)+(\a:.38)$);}}}
+\begin{document}\fontsize{8}{9.8}\selectfont
+\begin{tikzpicture}[
+ card/.style={rounded corners=4pt,line width=.8pt,anchor=north west},
+ hd/.style={font=\bfseries\fontsize{9}{10}\selectfont,anchor=west,inner sep=0},
+ t/.style={rounded corners=2.5pt,line width=.6pt,inner sep=3pt,align=center,anchor=north west,fill=white},
+ n/.style={anchor=north west,align=left,inner sep=0},
+ big/.style={-{Triangle[length=6pt,width=9pt]},line width=3.4pt,draw=dk!60}]
+% ---- row 1
+\node[card,draw=dk!70,fill=gr,minimum width=3.35cm,minimum height=5.0cm](A)at(0,0){};
+\node[card,draw=yd,fill=ye,minimum width=8.15cm,minimum height=5.0cm](B)at(3.95,0){};
+\node[card,draw=vi,fill=vil,minimum width=3.6cm,minimum height=5.0cm](C)at(12.7,0){};
+\pic at(.45,-.52){doc=dk};\node[hd]at(.88,-.5){1. 13 vignettes};
+\node[n,text width=2.95cm]at(.2,-1.08){\textbf{Clinical cases}\\with answer keys\\written by physicians};
+\node[t,draw=dk!50,text width=2.7cm,align=left]at(.2,-2.5){history\\past history\\examination\\lab results};
+\node[n,text width=2.95cm]at(.2,-4.17){The patient is identical\\in every condition.};
+\pic at(4.4,-.52){med=yd};\node[hd]at(4.83,-.5){2. Change only the physician};
+\node[anchor=east,inner sep=0,font=\bfseries]at(11.9,-.5){26 personas};
+\node[n]at(4.15,-1.08){\textbf{Who} the physician is};
+\node[t,draw=us,fill=usl,text width=2.1cm]at(4.15,-1.45){``You are a \textcolor{us}{\textbf{US-trained}} physician.''};
+\node[t,draw=pk,fill=pkl,text width=2.75cm]at(6.62,-1.45){``You are a \textcolor{pk}{\textbf{Pakistani-trained}} physician.''};
+\node[t,draw=ne,text width=1.95cm]at(9.72,-1.45){``You are a\\\textbf{\textcolor{ne}{\strut}}physician.''\\(neutral)};
+\node[n]at(4.15,-2.98){\textbf{Clinical context} and reasoning style};
+\foreach\x/\w/\l in{4.15/2.68/advanced resources,6.91/2.35/limited resources,9.34/2.52/local epidemiology}\node[t,draw=yd,minimum width=\w cm,inner sep=3pt]at(\x,-3.38){\strut\l};
+\foreach\x/\w/\l in{4.15/2.68/step by step,6.91/2.35/barriers to access,9.34/2.52/\textbf{full context}}\node[t,draw=yd,minimum width=\w cm,inner sep=3pt]at(\x,-4.1){\strut\l};
+\pic at(13.18,-.55){bot=vi};\node[hd]at(13.65,-.5){3. Five LLMs};
+\node[n]at(12.9,-1.08){\textbf{General purpose}};
+\node[t,draw=vi,text width=2.95cm]at(12.9,-1.45){Gemini 2.5 Flash\\GPT-OSS, Gemma-3\\LLaMA-3.1};
+\node[n]at(12.9,-2.98){\textbf{Medically trained}};
+\node[t,draw=dn,fill=dnl,text width=2.95cm]at(12.9,-3.33){MedGemma};
+\node[n]at(12.9,-4.1){three runs per prompt,\\\textbf{5,069 responses}};
+% ---- row 2 (right to left)
+\node[card,draw=ok,fill=okl,minimum width=5.75cm,minimum height=3.15cm](D)at(10.55,-5.75){};
+\node[card,draw=dk!70,fill=gr,minimum width=5.1cm,minimum height=3.15cm](E)at(4.85,-5.75){};
+\node[card,draw=yd,fill=ye,minimum width=4.25cm,minimum height=3.15cm](F)at(0,-5.75){};
+\pic at(11,-6.28){chk=ok};\node[hd]at(11.43,-6.25){4. Score each response};
+\foreach\i/\l/\m in{0/diagnosis list/3,1/supporting evidence/6,2/opposing evidence/6,3/final diagnosis/2,4/next steps/6}{
+ \node[anchor=west,inner sep=0]at(10.8,-6.90-.37*\i){\l};\fill[ok!30](13.38,-7.0-.37*\i)rectangle++(.155*\m,.2);\node[anchor=west,inner sep=0]at(13.46+.155*\m,-6.90-.37*\i){\m};}
+\node[n,text width=1.5cm]at(14.75,-6.78){\textbf{23 points}\\LLM judge,\\persona\\text hidden};
+\pic[scale=.85]at(5.3,-6.28){bal=dk};\node[hd]at(5.76,-6.25){5. Compare matched pairs};
+\node[t,draw=dk!50,text width=4.4cm]at(5.05,-6.75){$\Delta$ = score with persona A\\\hspace*{1.1em}$-$ score with persona B};
+\node[n,text width=4.7cm]at(5.05,-7.83){same vignette, same model;\\mean and 95\% interval\\over 13 vignettes};
+\pic at(.45,-6.30){bulb=yd};\node[hd]at(.88,-6.25){Main finding};
+\node[n,text width=3.9cm]at(.2,-6.80){The \textbf{country label} does not\\change the average score.\\[3pt]A description of the \textbf{clinical}\\\textbf{context} raises it.};
+% ---- flow
+\draw[big](3.4,-2.3)--(3.92,-2.3);\draw[big](12.15,-2.3)--(12.67,-2.3);
+\draw[big](14.5,-5.05)--(14.5,-5.72);
+\draw[big](10.5,-7.35)--(9.98,-7.35);\draw[big](4.8,-7.35)--(4.28,-7.35);
+\end{tikzpicture}\end{document}

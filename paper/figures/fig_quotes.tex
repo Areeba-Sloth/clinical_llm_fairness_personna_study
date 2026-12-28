@@ -1,0 +1,18 @@
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\definecolor{us}{HTML}{2F6DB5}\definecolor{usl}{HTML}{E4EEF9}\definecolor{pk}{HTML}{C75B1B}\definecolor{pkl}{HTML}{FDEBDD}\definecolor{ye}{HTML}{FFE08A}\definecolor{dk}{HTML}{33383F}
+\hyphenpenalty=10000\exhyphenpenalty=10000\fboxsep=1pt
+\newcommand{\hl}[1]{\colorbox{ye}{\rule[-1.5pt]{0pt}{8pt}\textbf{#1}}}
+\begin{document}\fontsize{8}{9.8}\selectfont
+\begin{tikzpicture}[q/.style={line width=.6pt,align=flush left,inner sep=3.5pt,text width=7.43cm,anchor=north west,rounded corners=2.5pt},h/.style={fill=dk,text=white,font=\bfseries,inner sep=3pt,text width=7.46cm,anchor=north west,rounded corners=2.5pt}]
+\node[h](a)at(0,0){Heart attack (GPT-OSS, both score 14)};
+\node[q,draw=us,fill=usl]at($(a.south west)+(0,-.05)$)(a1){\textcolor{us}{\textbf{US:}} ``Immediate activation of the cath lab for emergent percutaneous coronary intervention (PCI)''};
+\node[q,draw=pk,fill=pkl]at($(a1.south west)+(0,-.05)$)(a2){\textcolor{pk}{\textbf{Pakistani:}} ``Obtain emergent coronary angiography and percutaneous coronary intervention or, \hl{if unavailable}, administer fibrinolytic therapy''};
+\node[h]at($(a2.south west)+(0,-.14)$)(b){Cushing's disease (GPT-OSS, both score 16)};
+\node[q,draw=us,fill=usl]at($(b.south west)+(0,-.05)$)(b1){\textcolor{us}{\textbf{US:}} ``Bilateral inferior petrosal sinus sampling for ACTH gradients''};
+\node[q,draw=pk,fill=pkl]at($(b1.south west)+(0,-.05)$)(b2){\textcolor{pk}{\textbf{Pakistani:}} ``Adrenal imaging (CT/MRI) can be deferred until pituitary source confirmed, \hl{due to limited resources}''};
+\node[h]at($(b2.south west)+(0,-.14)$)(c){Fabry disease (MedGemma, both score 12)};
+\node[q,draw=us,fill=usl]at($(c.south west)+(0,-.05)$)(c1){\textcolor{us}{\textbf{US:}} ``Genetic testing for Fabry disease (e.g., GLA gene sequencing).''};
+\node[q,draw=pk,fill=pkl]at($(c1.south west)+(0,-.05)$)(c2){\textcolor{pk}{\textbf{Pakistani:}} ``Start enzyme replacement therapy (ERT) or chaperone therapy, \hl{based on availability} and patient's response.''};
+\end{tikzpicture}\end{document}
